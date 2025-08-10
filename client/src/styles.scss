@@ -1,0 +1,889 @@
+/* You can add global styles to this file, and also import other style files */
+html, body { height: 100%; }
+body { 
+  margin: 0; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Pokemon GO Theme Colors - Bootstrap Variables */
+:root {
+  --bs-primary: #ff6b35;      /* Pokemon GO Orange */
+  --bs-secondary: #4ecdc4;     /* Pokemon GO Teal */
+  --bs-danger: #ff4757;        /* Pokemon GO Red */
+  --bs-success: #2ed573;       /* Pokemon GO Green */
+  --bs-warning: #ffa502;       /* Pokemon GO Yellow */
+  --bs-info: #3742fa;          /* Pokemon GO Blue */
+  --bs-light: #f8f9fa;
+  --bs-dark: #2f3542;
+}
+
+/* Light Mode Variables */
+.light-mode {
+  --app-bg: #ffffff;
+  --app-text: #2f3542;
+  --card-bg: #f8f9fa;
+  --card-border: #dee2e6;
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-text: #495057;
+  --navbar-bg: #f8f9fa;
+  --navbar-text: #2f3542;
+  --navbar-border: #dee2e6;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+  --app-bg: #1a1a1a;
+  --app-text: #ffffff;
+  --card-bg: #2d2d2d;
+  --card-border: #404040;
+  --input-bg: #3a3a3a;
+  --input-border: #555555;
+  --input-text: #ffffff;
+  --navbar-bg: #2d2d2d;
+  --navbar-text: #ffffff;
+  --navbar-border: #404040;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Pokemon styles */
+.pokemon-card {
+  transition: transform 0.3s ease;
+  border: none; /* No border */
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Match header card shadow */
+  background: var(--card-bg);
+  color: var(--app-text);
+}
+
+.pokemon-card .card-title {
+  color: var(--app-text);
+}
+
+.pokemon-card .card-text {
+  color: var(--app-text);
+}
+
+.pokemon-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Darker version of original shadow */
+}
+
+.pokemon-image {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  border-bottom: none; /* No border */
+  padding: 10px;
+}
+
+/* Pokemon card titles - consolidated styles */
+.pokemon-title {
+  color: var(--primary-teal);
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+/* Ensure Pokemon card titles are extra bold */
+.card-title.pokemon-title {
+  font-weight: 900 !important;
+  font-size: 0.9rem !important;
+}
+
+.pokemon-type {
+  color: var(--bs-info);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+/* Action Icons on Pokemon Cards */
+.action-icons {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 14px; /* Smaller icons */
+  color: #000000; /* Black by default */
+  text-shadow: none; /* No text shadow */
+}
+
+.action-btn:hover {
+  transform: scale(1.1); /* Smaller scale effect */
+  text-shadow: none;
+}
+
+.edit-btn {
+  color: #000000 !important; /* Black by default */
+}
+
+.edit-btn:hover {
+  color: var(--primary-teal) !important; /* Teal on hover */
+}
+
+.delete-btn {
+  color: #000000 !important; /* Black by default */
+}
+
+.delete-btn:hover {
+  color: var(--primary-teal) !important; /* Teal on hover */
+}
+
+/* Dark Mode Overrides for Action Icons */
+.dark-mode .action-btn {
+  color: #FFFFFF !important; /* Pure white in dark mode */
+}
+
+.dark-mode .edit-btn {
+  color: #FFFFFF !important; /* Pure white in dark mode */
+}
+
+.dark-mode .delete-btn {
+  color: #FFFFFF !important; /* Pure white in dark mode */
+}
+
+.dark-mode .edit-btn:hover {
+  color: var(--primary-teal) !important; /* Teal on hover in dark mode */
+}
+
+.dark-mode .delete-btn:hover {
+  color: var(--primary-teal) !important; /* Teal on hover in dark mode */
+}
+
+/* Color Palette - Pokemon GO Style (Light Mode) */
+:root {
+  --primary-green: #4CAF50; /* Light green for primary buttons */
+  --primary-teal: #26A69A; /* Teal for secondary elements */
+  --accent-blue: #42A5F5; /* Light blue for icons and accents */
+  --accent-pink: #EC407A; /* Reddish-pink for candy/cost icons */
+  --text-dark: #424242; /* Dark gray for text */
+  --text-light: #757575; /* Light gray for secondary text */
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --border-light: #E0E0E0;
+}
+
+/* Dark Mode Color Palette */
+.dark-mode {
+  --primary-green: #66BB6A; /* Lighter green for dark mode */
+  --primary-teal: #4DB6AC; /* Lighter teal for dark mode */
+  --accent-blue: #64B5F6; /* Lighter blue for dark mode */
+  --accent-pink: #F06292; /* Lighter pink for dark mode */
+  --text-dark: #FFFFFF; /* White text for dark mode */
+  --text-light: #BDBDBD; /* Light gray text for dark mode */
+  --white: #424242; /* Dark background for dark mode */
+  --light-gray: #616161; /* Darker gray for dark mode */
+  --border-light: #757575; /* Darker border for dark mode */
+}
+
+/* Button Styles - Works in both Light and Dark modes */
+.btn-primary {
+  background-color: #45a049 !important; /* Darker green as default */
+  border-color: #45a049 !important;
+  color: #FFFFFF !important; /* Always white text for contrast */
+}
+
+.btn-primary:hover {
+  background-color: #3d8b40 !important; /* Even darker on hover */
+  border-color: #3d8b40 !important;
+}
+
+.btn-warning {
+  background-color: var(--primary-teal) !important;
+  border-color: var(--primary-teal) !important;
+  color: #FFFFFF !important; /* Always white text for contrast */
+}
+
+.btn-warning:hover {
+  background-color: #1e8a7a !important;
+  border-color: #1e8a7a !important;
+}
+
+.btn-danger {
+  background-color: #dc3545 !important; /* Bootstrap red */
+  border-color: #dc3545 !important;
+  color: #FFFFFF !important; /* Always white text for contrast */
+}
+
+.btn-danger:hover {
+  background-color: #c82333 !important; /* Darker red on hover */
+  border-color: #c82333 !important;
+}
+
+/* Form Controls - Light Mode */
+.form-control {
+  border-color: var(--border-light) !important;
+  color: var(--text-dark) !important;
+}
+
+.form-control:focus {
+  border-color: var(--primary-green) !important;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-light) !important;
+}
+
+/* Input Groups */
+.input-group-text {
+  background-color: var(--light-gray) !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-dark) !important;
+}
+
+/* Modal Styles */
+.modal-header {
+  background-color: var(--primary-green) !important;
+  color: var(--white) !important;
+}
+
+.modal-title {
+  color: var(--white) !important;
+}
+
+/* Pagination */
+.page-link {
+  color: var(--primary-green) !important;
+  border-color: var(--border-light) !important;
+}
+
+.page-link:hover {
+  background-color: var(--primary-green) !important;
+  border-color: var(--primary-green) !important;
+  color: var(--white) !important;
+}
+
+.page-item.active .page-link {
+  background-color: var(--primary-green) !important;
+  border-color: var(--primary-green) !important;
+}
+
+/* Custom 5-column layout for Pokemon cards */
+.col-lg-2-4 {
+  flex: 0 0 auto;
+  width: 20%; /* 5 columns = 20% each */
+}
+
+@media (max-width: 991.98px) {
+  .col-lg-2-4 {
+    width: 33.333333%; /* 3 columns on medium screens */
+  }
+}
+
+@media (max-width: 767.98px) {
+  .col-lg-2-4 {
+    width: 50%; /* 2 columns on small screens */
+  }
+}
+
+@media (max-width: 575.98px) {
+  .col-lg-2-4 {
+    width: 100%; /* 1 column on extra small screens */
+  }
+}
+
+/* Pokemon Header and Search Cards - Consistent across themes */
+.pokemon-header-card {
+  background: var(--white);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.pokemon-header-card .card-header {
+  background: var(--white);
+  border: none;
+  color: var(--text-dark);
+  border-radius: 15px 15px 0 0;
+}
+
+.pokemon-header-card h2 {
+  color: var(--text-dark);
+}
+
+.pokemon-header-card p {
+  color: var(--text-light);
+}
+
+.pokemon-search-card {
+  background: var(--white);
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.pokemon-search-card .card-body {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.pokemon-search-card .form-label {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.pokemon-search-card .form-control {
+  background: var(--white);
+  border: 2px solid var(--border-light);
+  color: var(--text-dark);
+}
+
+.pokemon-search-card .form-control:focus {
+  background: var(--white);
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+  color: var(--text-dark);
+}
+
+.pokemon-search-card .input-group-text {
+  background: var(--light-gray);
+  border: 2px solid var(--border-light);
+  color: var(--text-dark);
+}
+
+.login-bg {
+  background: var(--app-bg);
+  min-height: 100vh;
+}
+
+.register-bg {
+  background: var(--app-bg);
+  min-height: 100vh;
+}
+
+.navbar-pokemon {
+  background: var(--navbar-bg) !important;
+  border-bottom: 4px solid var(--navbar-border);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.navbar-pokemon .navbar-brand {
+  color: var(--navbar-text) !important;
+  font-size: 1.5rem;
+  text-shadow: none;
+  padding-left: 1rem;
+}
+
+.navbar-pokemon .nav-link {
+  color: var(--navbar-text) !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-pokemon .nav-link:hover {
+  color: var(--primary-teal) !important;
+}
+
+.navbar-pokemon .nav-link.active {
+  color: var(--primary-teal) !important;
+  font-weight: 600;
+}
+
+/* Theme toggle button and user dropdown styling */
+.navbar-pokemon .btn-link.nav-link {
+  color: var(--navbar-text) !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-pokemon .btn-link.nav-link:hover,
+.navbar-pokemon .btn-link.nav-link:focus,
+.navbar-pokemon .btn-link.nav-link:active {
+  color: var(--primary-teal) !important;
+  text-decoration: none !important;
+}
+
+/* Override any Bootstrap default hover colors */
+.navbar-pokemon .btn-link.nav-link:hover i,
+.navbar-pokemon .btn-link.nav-link:focus i,
+.navbar-pokemon .btn-link.nav-link:active i {
+  color: var(--primary-teal) !important;
+}
+
+/* Force all navbar elements to use teal color */
+.navbar-pokemon .nav-link,
+.navbar-pokemon .nav-link i,
+.navbar-pokemon .dropdown-toggle,
+.navbar-pokemon .dropdown-toggle i {
+  color: var(--navbar-text) !important;
+}
+
+.navbar-pokemon .nav-link:hover,
+.navbar-pokemon .nav-link:hover i,
+.navbar-pokemon .dropdown-toggle:hover,
+.navbar-pokemon .dropdown-toggle:hover i,
+.navbar-pokemon .dropdown-toggle:focus,
+.navbar-pokemon .dropdown-toggle:focus i,
+.navbar-pokemon .dropdown-toggle.show,
+.navbar-pokemon .dropdown-toggle.show i {
+  color: var(--primary-teal) !important;
+}
+
+/* Force username text to use teal color with higher specificity */
+.navbar-pokemon .dropdown-toggle,
+.navbar-pokemon .dropdown-toggle:hover,
+.navbar-pokemon .dropdown-toggle:focus,
+.navbar-pokemon .dropdown-toggle.show {
+  color: var(--primary-teal) !important;
+}
+
+/* Override any Bootstrap default colors for dropdown toggle */
+.navbar-pokemon .nav-item.dropdown .nav-link.dropdown-toggle {
+  color: var(--primary-teal) !important;
+}
+
+.navbar-pokemon .nav-item.dropdown .nav-link.dropdown-toggle:hover {
+  color: var(--primary-teal) !important;
+}
+
+/* Fix dropdown menu positioning to prevent cutoff */
+.navbar-pokemon .dropdown-menu {
+  right: 0 !important;
+  left: auto !important;
+  min-width: 200px !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Ensure dropdown doesn't go off-screen */
+.navbar-pokemon .dropdown-menu.show {
+  transform: none !important;
+  position: absolute !important;
+}
+
+.navbar-pokemon .dropdown-toggle {
+  color: var(--navbar-text) !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-pokemon .dropdown-toggle:hover {
+  color: var(--primary-teal) !important;
+}
+
+.navbar-pokemon .dropdown-toggle:focus {
+  color: var(--primary-teal) !important;
+}
+
+.navbar-pokemon .dropdown-toggle.show {
+  color: var(--primary-teal) !important;
+}
+
+.light-mode .navbar-pokemon .navbar-brand {
+  text-shadow: none;
+}
+
+.dark-mode .navbar-pokemon .navbar-brand {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pokeball-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  background: linear-gradient(to bottom, #ff0000 0%, #ff0000 50%, #ffffff 50%, #ffffff 100%);
+  position: relative;
+  display: inline-block;
+}
+
+.pokeball-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+.pokeball-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.navbar-pokemon .nav-link {
+  color: var(--navbar-text) !important;
+  font-weight: 600;
+  text-shadow: none;
+  transition: all 0.3s ease;
+  padding-right: 1rem;
+}
+
+.light-mode .navbar-pokemon .nav-link {
+  text-shadow: none;
+}
+
+.dark-mode .navbar-pokemon .nav-link {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-pokemon .nav-link:hover {
+  color: #ff6b35 !important;
+  transform: translateY(-2px);
+}
+
+.navbar-pokemon .nav-link.active {
+  color: #ff6b35 !important;
+  border-bottom: 2px solid #ff6b35;
+}
+
+.navbar-pokemon .dropdown-toggle {
+  color: #ff6b35 !important;
+  font-weight: bold;
+}
+
+.navbar-pokemon .dropdown-toggle:hover {
+  color: white !important;
+}
+
+.btn-pokemon {
+  background: linear-gradient(135deg, var(--bs-primary) 0%, #e55a2b 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.btn-pokemon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+.btn-pokemon-danger {
+  background: linear-gradient(135deg, var(--bs-danger) 0%, #ff3742 100%);
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-pokemon-danger:hover {
+  box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+}
+
+.form-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px var(--shadow);
+  backdrop-filter: blur(15px);
+}
+
+.form-control-pokemon {
+  background: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+  color: var(--input-text);
+  padding: 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control-pokemon:focus {
+  background: var(--input-bg);
+  border-color: #ff6b35;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+  color: var(--input-text);
+}
+
+.form-control-pokemon::placeholder {
+  color: var(--input-text);
+  opacity: 0.7;
+}
+
+.form-label-pokemon {
+  color: var(--app-text);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* Dark mode specific adjustments */
+.dark-mode .card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--app-text);
+}
+
+.dark-mode .card-header {
+  background-color: var(--card-bg) !important;
+  border-color: var(--card-border);
+  color: var(--app-text);
+}
+
+.dark-mode .card-body {
+  background-color: var(--card-bg);
+  color: var(--app-text);
+}
+
+.dark-mode .dropdown-menu {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+.dark-mode .dropdown-item {
+  color: var(--app-text);
+}
+
+.dark-mode .dropdown-item:hover {
+  background-color: var(--input-bg);
+}
+
+.dark-mode .dropdown-item-text {
+  color: var(--app-text);
+}
+
+.dark-mode .text-muted {
+  color: #adb5bd !important;
+}
+
+.dark-mode .form-control {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+.dark-mode .input-group-text {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+/* Theme toggle button styling */
+.btn-link.nav-link {
+  border: none;
+  background: none;
+  color: var(--navbar-text) !important;
+}
+
+.btn-link.nav-link:hover {
+  color: #ff6b35 !important;
+}
+
+.dark-mode .btn-link.nav-link:hover {
+  color: #e0e0e0 !important;
+}
+
+/* Navbar responsive fixes */
+.navbar-toggler {
+  border: none;
+  color: var(--navbar-text);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.light-mode .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(44, 53, 66, 0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+
+/* Custom Spinner Colors to match app palette */
+.spinner-border {
+  color: var(--primary-teal) !important;
+}
+
+.spinner-border-sm {
+  color: var(--primary-teal) !important;
+}
+
+/* Override Bootstrap's text-primary for spinners */
+.spinner-border.text-primary {
+  color: var(--primary-teal) !important;
+}
+
+.spinner-border-sm.text-primary {
+  color: var(--primary-teal) !important;
+}
+
+/* Override Bootstrap's text-primary class for all elements */
+.text-primary {
+  color: var(--app-text) !important;
+}
+
+/* Override Bootstrap's fw-bold class */
+.fw-bold {
+  font-weight: 700 !important;
+}
+
+/* Override Bootstrap's border-primary class */
+.border-primary {
+  border-color: var(--app-text) !important;
+}
+
+/* Light mode specific navbar adjustments */
+.light-mode .navbar-pokemon {
+  border-bottom: 1px solid var(--navbar-border);
+}
+
+.light-mode .navbar-pokemon .nav-link:hover {
+  color: #ff6b35 !important;
+}
+
+.light-mode .navbar-pokemon .nav-link.active {
+  color: #ff6b35 !important;
+  border-bottom: 2px solid #ff6b35;
+}
+
+/* Dark mode specific navbar adjustments */
+.dark-mode .navbar-pokemon {
+  border-bottom: 1px solid var(--navbar-border);
+}
+
+.dark-mode .navbar-pokemon .nav-link:hover {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .navbar-pokemon .nav-link.active {
+  color: #ffffff !important;
+  border-bottom: 2px solid #ffffff;
+} 
+
+/* SweetAlert2 Custom Styles */
+.swal2-custom-popup {
+  border-radius: 12px !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.swal2-custom-title {
+  color: var(--app-text) !important;
+  font-weight: 600 !important;
+  font-size: 1.5rem !important;
+}
+
+.swal2-custom-content {
+  color: var(--app-text) !important;
+  font-size: 1rem !important;
+}
+
+.swal2-custom-confirm {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 12px 24px !important;
+  transition: all 0.3s ease !important;
+}
+
+.swal2-custom-cancel {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  padding: 12px 24px !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Dark mode specific styles */
+.dark-mode .swal2-custom-popup {
+  background-color: #2d2d2d !important;
+  border-color: #404040 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .swal2-custom-title {
+  color: #ffffff !important;
+}
+
+.dark-mode .swal2-custom-content {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .swal2-custom-confirm {
+  background-color: #26A69A !important;
+  border-color: #26A69A !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .swal2-custom-confirm:hover {
+  background-color: #4DB6AC !important;
+  border-color: #4DB6AC !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(38, 166, 154, 0.4) !important;
+}
+
+.dark-mode .swal2-custom-cancel {
+  background-color: #666666 !important;
+  border-color: #666666 !important;
+  color: #ffffff !important;
+}
+
+.dark-mode .swal2-custom-cancel:hover {
+  background-color: #777777 !important;
+  border-color: #777777 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(102, 102, 102, 0.4) !important;
+}
+
+/* Light mode specific styles */
+.light-mode .swal2-custom-popup {
+  background-color: #ffffff !important;
+  border-color: #dee2e6 !important;
+  color: #2f3542 !important;
+}
+
+.light-mode .swal2-custom-title {
+  color: #2f3542 !important;
+}
+
+.light-mode .swal2-custom-content {
+  color: #495057 !important;
+}
+
+.light-mode .swal2-custom-confirm {
+  background-color: #26A69A !important;
+  border-color: #26A69A !important;
+  color: #ffffff !important;
+}
+
+.light-mode .swal2-custom-confirm:hover {
+  background-color: #4DB6AC !important;
+  border-color: #4DB6AC !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(38, 166, 154, 0.4) !important;
+}
+
+.light-mode .swal2-custom-cancel {
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+  color: #ffffff !important;
+}
+
+.light-mode .swal2-custom-cancel:hover {
+  background-color: #5a6268 !important;
+  border-color: #5a6268 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4) !important;
+} 

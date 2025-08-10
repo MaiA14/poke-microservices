@@ -1,0 +1,74 @@
+version: '3.8'
+
+name: pokemon-auth-system
+
+services:
+  # 1. MongoDB Database Container
+  mongodb:
+    image: mongo:7.0.2
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mai
+      MONGO_INITDB_ROOT_PASSWORD: pokemons
+    volumes:
+      - ./backend/data/mongo-data:/data/db
+    networks:
+      - app-network
+
+  # 2. NestJS 'auth-server' Backend
+  auth-server:
+    build:
+      context: ./backend/auth-server-nest
+    container_name: auth-server
+    restart: always
+    environment:
+      DATABASE_URL: mongodb://mai:pokemons@mongodb:27017/authdb?authSource=admin
+      JWT_SECRET: mai:pokemons
+      JWT_EXPIRATION: 60m
+    depends_on:
+      - mongodb
+    ports:
+      - "9896:3000"
+    networks:
+      - app-network
+
+  # 3. NestJS 'pokemons' Backend
+  pokemons:
+    build:
+      context: ./backend/pokemon-server-nest
+    container_name: pokemons
+    restart: always
+    environment:
+      DATABASE_URL: mongodb://mai:pokemons@mongodb:27017/pokemonsdb?authSource=admin
+      AUTH_SERVER: http://auth-server:3000
+    depends_on:
+      - mongodb
+    ports:
+      - "9899:3000"
+    networks:
+      - app-network
+
+  # 4. Angular Frontend (Combined Auth + Pokemon Dashboard)
+  frontend:
+    build:
+      context: ./client
+    container_name: frontend
+    restart: always
+    environment:
+      POKEMON_SERVER: http://pokemons:3000
+      AUTH_SERVER: http://auth-server:3000
+    depends_on:
+      - auth-server
+      - pokemons
+    ports:
+      - "9898:80"
+    networks:
+      - app-network
+
+# Define the shared network
+networks:
+  app-network:
+    driver: bridge

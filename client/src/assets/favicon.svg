@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Pokeball background circle -->
+  <circle cx="16" cy="16" r="15" fill="none" stroke="#000" stroke-width="2"/>
+  
+  <!-- Top half (pink) -->
+  <path d="M 1 16 A 15 15 0 0 0 31 16 L 31 16 A 15 15 0 0 0 1 16 Z" fill="#ff69b4"/>
+  
+  <!-- Bottom half (white) -->
+  <path d="M 1 16 A 15 15 0 0 1 31 16 L 31 16 A 15 15 0 0 1 1 16 Z" fill="#ffffff"/>
+  
+  <!-- Center button with three concentric circles -->
+  <!-- Outer black ring -->
+  <circle cx="16" cy="16" r="4" fill="none" stroke="#000" stroke-width="2"/>
+  
+  <!-- Middle gray ring -->
+  <circle cx="16" cy="16" r="3" fill="none" stroke="#808080" stroke-width="1"/>
+  
+  <!-- Inner white circle -->
+  <circle cx="16" cy="16" r="2" fill="#ffffff"/>
+</svg> 
